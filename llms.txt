@@ -1,0 +1,29 @@
+# @raiton/integrations
+
+Third-party integration framework for Raiton: connectors, OAuth connections, encrypted credentials,
+rate limits, retries, circuit breaker, typed clients and incremental synchronization.
+
+## Install
+
+```bash
+bun add @raiton/integrations
+bunx raiton integrations init --capabilities connectors,oauth,credentials,rate-limit,retries,clients,sync
+```
+
+## Capabilities
+
+- `foundation` — kernel, config, adapter, plugin, health, CLI, audit, events.
+- `connectors` — connector declarations, schemas, environments, lifecycle.
+- `oauth` (requires connectors) — OAuth2/OIDC authorize, callback, refresh and revoke.
+- `credentials` (requires oauth) — encrypted credentials, rotation, verification, reveal.
+- `rate-limit` (requires connectors) — provider quotas, backoff, queues, headers.
+- `retries` (requires rate-limit) — idempotent retries, DLQ, transient errors, circuit breaker.
+- `clients` (requires connectors) — typed clients generated from connector schemas.
+- `sync` (requires clients) — full/incremental sync, cursors, conflicts, replay/resume.
+
+## Invariants
+
+- Secrets and credentials are never logged, emitted or returned in errors.
+- Capability dependencies, secrets, adapters and tenants are fail-closed.
+- Schema drift marks connectors incompatible.
+- All surfaces delegate to the same kernel services and CQRS handlers.
