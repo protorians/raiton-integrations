@@ -165,7 +165,7 @@ describe("adapter and kernel", () => {
     const health = await kernel.health()
     expect(health.status).toBe("healthy")
     expect(health.adapter).toBe("memory")
-    expect(health.adapterVersion).toBe("0.1.0-beta.1")
+    expect(health.adapterVersion).toBe("0.1.0-beta.2")
     expect(health.capabilities).toEqual([...ALL_CAPABILITIES])
     expect(health.checks.some(check => check.name === "adapter")).toBe(true)
     expect(health.checks.some(check => check.name === "secret:INTEGRATIONS_ENCRYPTION_KEY")).toBe(true)

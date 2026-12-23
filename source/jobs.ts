@@ -1,5 +1,5 @@
 import "reflect-metadata"
-import {Every, Scheduler} from "raiton/framework"
+import {Every, Hookable, Scheduler} from "raiton/framework"
 import {Process, Processor, QUEUE_PROCESSOR_METADATA} from "raiton/queues"
 import type {ProcessorMetadataInterface} from "raiton/types"
 import {IntegrationsRuntime} from "./kernel.ts"
@@ -127,6 +127,7 @@ function ProcessCompat(name: string) {
   }
 }
 
+@Hookable()
 @Scheduler({name: "raiton-integrations-maintenance"})
 export class IntegrationsMaintenanceScheduler {
   @Every("1m", {name: "integrations:token-refresh"})
@@ -181,6 +182,7 @@ export class IntegrationsMaintenanceScheduler {
   }
 }
 
+@Hookable()
 @Processor("integrations-sync", {concurrency: 5, timeoutMs: 120_000})
 export class IntegrationsSyncProcessor {
   @ProcessCompat("sync-page")
@@ -197,6 +199,7 @@ export class IntegrationsSyncProcessor {
   }
 }
 
+@Hookable()
 @Processor("integrations-webhooks", {concurrency: 5, timeoutMs: 60_000})
 export class IntegrationsWebhookProcessor {
   @ProcessCompat("webhook-drain")
@@ -213,6 +216,7 @@ export class IntegrationsWebhookProcessor {
   }
 }
 
+@Hookable()
 @Processor("integrations-retries", {concurrency: 3, timeoutMs: 60_000})
 export class IntegrationsRetryProcessor {
   @ProcessCompat("retry-dlq")

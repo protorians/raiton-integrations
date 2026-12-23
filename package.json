@@ -1,6 +1,6 @@
 {
   "name": "@raiton/integrations",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "description": "Third-party integration framework for the Raiton framework: connectors, OAuth tokens, rate limiting, retries, typed clients and incremental synchronization.",
   "repository": {
     "type": "git",
@@ -64,7 +64,7 @@
   },
   "devDependencies": {
     "@types/bun": "^1.4.2",
-    "raiton": "^6.22.0-beta.48",
+    "raiton": "^6.23.2-beta.51",
     "typescript": "^7.0.2"
   },
   "engines": {
@@ -81,7 +81,7 @@
     "@raiton/vault": "^0.0.1",
     "@raiton/webhooks": "^0.1.0",
     "@raiton/workflow": "^0.1.0",
-    "raiton": "^6.22.0-beta.48"
+    "raiton": "^6.23.2-beta.51"
   },
   "peerDependenciesMeta": {
     "@raiton/agents": {

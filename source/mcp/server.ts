@@ -1,5 +1,5 @@
 import "reflect-metadata"
-import {McpArg, McpServer, McpTool} from "raiton/framework"
+import {Hookable, McpArg, McpServer, McpTool} from "raiton/framework"
 import {IntegrationsRuntime} from "../kernel.ts"
 import type {IntegrationsContext} from "../types.ts"
 
@@ -26,9 +26,10 @@ function ctxOf(
  * service as the REST, GraphQL, CQRS and CLI surfaces. Scopes, audit and rate
  * limiting are enforced by Raiton before the method runs.
  */
+@Hookable()
 @McpServer({
   name: "integrations",
-  version: "0.1.0-beta.1",
+  version: "0.1.0-beta.2",
   description: "Intégrations tierces : connecteurs, OAuth, credentials, rate-limit, retries, clients et synchronisations.",
   path: "/mcp/integrations",
   exposeDestructive: false,

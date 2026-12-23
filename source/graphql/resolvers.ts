@@ -3,6 +3,7 @@ import {Arg, GqlContext, GqlCurrentUser, Mutation, Query, Resolver} from "raiton
 import {Authenticate} from "raiton/auth"
 import {t} from "raiton/contracts"
 import type {AuthPrincipal} from "raiton/types"
+import {Hookable} from "raiton/framework"
 import {IntegrationsRuntime} from "../kernel.ts"
 import {requestContext} from "../controllers/integrations.controller.ts"
 import {INTEGRATIONS_ERRORS, IntegrationsError} from "../errors.ts"
@@ -36,6 +37,7 @@ export const INTEGRATIONS_GRAPHQL_FIELDS = [
  * Optional GraphQL surface. Every field delegates to the same service and
  * guards as REST, MCP and CLI, without duplicating business rules.
  */
+@Hookable()
 @Resolver("IntegrationsQuery")
 @Authenticate("jwt")
 export class IntegrationsGraphQLResolver {

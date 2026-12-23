@@ -52,7 +52,7 @@ export abstract class IntegrationsDomainCommand extends RaitonCommand {
 export class InitCommand extends IntegrationsDomainCommand {
   readonly name = "init"
   readonly description = "Configure @raiton/integrations dans une application Raiton"
-  readonly version = "0.1.0"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     this.cli.command("init")
@@ -76,7 +76,7 @@ export class InitCommand extends IntegrationsDomainCommand {
 export class ConnectCommand extends IntegrationsDomainCommand {
   readonly name = "connect"
   readonly description = "Connecte un service via OAuth ou clé API"
-  readonly version = "0.1.0"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     this.cli.command("connect")
@@ -105,7 +105,7 @@ export class ConnectCommand extends IntegrationsDomainCommand {
 export class SyncCommand extends IntegrationsDomainCommand {
   readonly name = "sync"
   readonly description = "Lance, reprend ou rejoue une synchronisation"
-  readonly version = "0.1.0"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     this.cli.command("sync")
@@ -139,7 +139,7 @@ export class SyncCommand extends IntegrationsDomainCommand {
 export class DoctorCommand extends IntegrationsDomainCommand {
   readonly name = "doctor"
   readonly description = "Diagnostique les connexions, tokens, quotas et migrations"
-  readonly version = "0.1.0"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     this.cli.command("doctor")
@@ -153,7 +153,7 @@ export class DoctorCommand extends IntegrationsDomainCommand {
 export class CapabilitiesCommand extends IntegrationsDomainCommand {
   readonly name = "capabilities"
   readonly description = "Liste les capacités d'intégration et leur activation"
-  readonly version = "0.1.0"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     this.cli.command("capabilities")
@@ -166,7 +166,7 @@ export class CapabilitiesCommand extends IntegrationsDomainCommand {
 export class GenerateCommand extends IntegrationsDomainCommand {
   readonly name = "generate"
   readonly description = "Génère le schéma SQL, les modèles et le squelette d'adaptateur"
-  readonly version = "0.1.0"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     this.cli.command("generate")
@@ -197,7 +197,7 @@ const DOMAIN_COMMANDS = [
 export default class IntegrationsCommand extends IntegrationsDomainCommand {
   readonly name = "integrations"
   readonly description = "Intégrations tierces (@raiton/integrations)"
-  readonly version = "0.1.0"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     const integrations = this.integrationsParent

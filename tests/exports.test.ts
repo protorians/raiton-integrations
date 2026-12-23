@@ -12,7 +12,7 @@ const packageJson = JSON.parse(fs.readFileSync(path.join(packageRoot, "package.j
 describe("@raiton/integrations public surface", () => {
   it("exposes the package barrel and core classes", () => {
     expect(pkg.PACKAGE_NAME).toBe("@raiton/integrations")
-    expect(pkg.PACKAGE_VERSION).toBe("0.1.0-beta.1")
+    expect(pkg.PACKAGE_VERSION).toBe("0.1.0-beta.2")
     expect(pkg.IntegrationsKernel).toBeDefined()
     expect(pkg.IntegrationsRuntime).toBeDefined()
     expect(pkg.createIntegrationsKernel).toBeDefined()
@@ -38,7 +38,7 @@ describe("@raiton/integrations public surface", () => {
 
   it("declares package metadata, bin, exports, raiton bridge and optional peers", () => {
     expect(packageJson.name).toBe("@raiton/integrations")
-    expect(packageJson.version).toBe("0.1.0-beta.1")
+    expect(packageJson.version).toBe("0.1.0-beta.2")
     expect(packageJson.main).toBe("./source/index.ts")
     expect(packageJson.types).toBe("./source/index.ts")
     expect(packageJson.bin["raiton-integrations"]).toBe("source/bin/index.ts")

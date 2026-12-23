@@ -5,7 +5,7 @@
 > Connectors, OAuth tokens, rate limiting, retries, typed clients and synchronization.
 
 **Family** : Application Services & DX  
-**Target framework** : Raiton `6.22.0-beta.48`
+**Target framework** : Raiton `6.23.2-beta.51`
 
 ## Role
 

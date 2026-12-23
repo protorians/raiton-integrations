@@ -1,5 +1,6 @@
 import "reflect-metadata"
 import {CommandHandler, QueryHandler} from "raiton/cqrs"
+import {Hookable} from "raiton/framework"
 import {IntegrationsRuntime, type IntegrationsKernel} from "../kernel.ts"
 import {integrationsHealth} from "../plugin.ts"
 import type {IntegrationsContext} from "../types.ts"
@@ -19,6 +20,7 @@ function ctxOf(payload: Record<string, any>): IntegrationsContext {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RegisterConnectorCommand)
 export class RegisterConnectorHandler {
   async handle(message: any) {
@@ -27,6 +29,7 @@ export class RegisterConnectorHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListConnectorsQuery)
 export class ListConnectorsHandler {
   async handle(message: any) {
@@ -40,6 +43,7 @@ export class ListConnectorsHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DisableConnectorCommand)
 export class DisableConnectorHandler {
   async handle(message: any) {
@@ -47,6 +51,7 @@ export class DisableConnectorHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.AuthorizeOAuthCommand)
 export class AuthorizeOAuthHandler {
   async handle(message: any) {
@@ -65,6 +70,7 @@ export class AuthorizeOAuthHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.OAuthCallbackCommand)
 export class OAuthCallbackHandler {
   async handle(message: any) {
@@ -79,6 +85,7 @@ export class OAuthCallbackHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RevokeConnectionCommand)
 export class RevokeConnectionHandler {
   async handle(message: any) {
@@ -86,6 +93,7 @@ export class RevokeConnectionHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListConnectionsQuery)
 export class ListConnectionsHandler {
   async handle(message: any) {
@@ -97,6 +105,7 @@ export class ListConnectionsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.GetConnectionQuery)
 export class GetConnectionHandler {
   async handle(message: any) {
@@ -104,6 +113,7 @@ export class GetConnectionHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RotateCredentialCommand)
 export class RotateCredentialHandler {
   async handle(message: any) {
@@ -118,6 +128,7 @@ export class RotateCredentialHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.VerifyCredentialQuery)
 export class VerifyCredentialHandler {
   async handle(message: any) {
@@ -130,6 +141,7 @@ export class VerifyCredentialHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.InvokeClientCommand)
 export class InvokeClientHandler {
   async handle(message: any) {
@@ -149,6 +161,7 @@ export class InvokeClientHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ClientMetadataQuery)
 export class ClientMetadataHandler {
   async handle(message: any) {
@@ -156,6 +169,7 @@ export class ClientMetadataHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.StartSyncCommand)
 export class StartSyncHandler {
   async handle(message: any) {
@@ -175,6 +189,7 @@ export class StartSyncHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ResumeSyncCommand)
 export class ResumeSyncHandler {
   async handle(message: any) {
@@ -182,6 +197,7 @@ export class ResumeSyncHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ReplaySyncCommand)
 export class ReplaySyncHandler {
   async handle(message: any) {
@@ -189,6 +205,7 @@ export class ReplaySyncHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.SyncStatusQuery)
 export class SyncStatusHandler {
   async handle(message: any) {
@@ -196,6 +213,7 @@ export class SyncStatusHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListSyncsQuery)
 export class ListSyncsHandler {
   async handle(message: any) {
@@ -212,6 +230,7 @@ export class ListSyncsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.RateLimitStatusQuery)
 export class RateLimitStatusHandler {
   async handle(message: any) {
@@ -220,6 +239,7 @@ export class RateLimitStatusHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ProcessRetriesCommand)
 export class ProcessRetriesHandler {
   async handle(message: any) {
@@ -231,6 +251,7 @@ export class ProcessRetriesHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.IntegrationsHealthQuery)
 export class IntegrationsHealthHandler {
   async handle(message: any) {

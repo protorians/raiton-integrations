@@ -130,7 +130,7 @@ export class MemoryRepository<T extends BaseRecord> implements Repository<T> {
  */
 export class MemoryIntegrationsAdapter implements IntegrationsAdapter {
   readonly name = "memory"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
   readonly capabilities: CapabilityId[] = [...CAPABILITIES]
 
   readonly integrations = new MemoryRepository<Integration>()
